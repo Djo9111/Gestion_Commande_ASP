@@ -1,0 +1,154 @@
+﻿body.homepage {
+    font-family: 'Arial', sans-serif;
+    background-color: rgba(0, 0, 255, 0.1); /* Bleu transparent */
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #004d99;
+}
+
+header {
+    background: linear-gradient(135deg, #00aaff 0%, #004d99 100%);
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+    header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    header p {
+        font-size: 1.2em;
+    }
+
+.navbar {
+    background-color: #004d99;
+    padding: 10px 0;
+}
+
+    .navbar .nav-link {
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+    }
+
+        .navbar .nav-link:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+.section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+    .section:nth-child(even) {
+        background-color: #e9ecef;
+    }
+
+    .section h2 {
+        font-size: 2em;
+        margin-bottom: 20px;
+        color: #004d99;
+    }
+
+    .section p {
+        font-size: 1.2em;
+        margin-bottom: 20px;
+    }
+
+    .section img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        max-height: 300px;
+    }
+
+.footer {
+    background-color: #004d99;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    position: unset;
+}
+
+    .footer p {
+        margin: 0;
+    }
+
+.table {
+    width: 100%;
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+    .table th, .table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .table th {
+        background-color: #004d99;
+        color: white;
+    }
+
+    .table tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.btn {
+    display: inline-block;
+    margin: 0 5px 5px 0;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1em;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border: none;
+}
+
+.btn-info {
+    background-color: #17a2b8;
+    border: none;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border: none;
+}
+
+.btn-group {
+    display: flex;
+    gap: 5px;
+}

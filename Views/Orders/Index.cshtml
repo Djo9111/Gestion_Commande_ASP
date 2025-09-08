@@ -1,0 +1,199 @@
+﻿@model IEnumerable<GestionCmdAsp.Models.Order>
+
+@{
+    ViewData["Title"] = "Gestion des commandes";
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            margin-top: 20px;
+            text-align: center;
+            color: #333;
+        }
+
+        .btn {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            text-align: center;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #ff5733;
+        }
+
+            .btn-primary:hover {
+                background-color: #c70039;
+                transform: scale(1.05);
+            }
+
+        .btn-secondary {
+            background-color: #ffc107;
+        }
+
+            .btn-secondary:hover {
+                background-color: #ff9800;
+                transform: scale(1.05);
+            }
+
+        .btn-info {
+            background-color: #17a2b8;
+        }
+
+            .btn-info:hover {
+                background-color: #138496;
+                transform: scale(1.05);
+            }
+
+        .btn-danger {
+            background-color: #dc3545;
+        }
+
+            .btn-danger:hover {
+                background-color: #c82333;
+                transform: scale(1.05);
+            }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin: 20px;
+            text-align: center;
+        }
+
+        .form-control {
+            width: 50%;
+            padding: 10px;
+            margin: 0 auto;
+            display: block;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+
+            .form-control:focus {
+                border-color: #007bff;
+                box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+            }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+            .timeline:before {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: 4px;
+                background: #007bff;
+                left: 50%;
+                margin-left: -2px;
+            }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding: 20px 0;
+        }
+
+            .timeline-item:before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 50%;
+                width: 20px;
+                height: 20px;
+                background: #007bff;
+                border-radius: 50%;
+                margin-left: -10px;
+            }
+
+        .timeline-item-content {
+            padding: 10px 20px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            position: relative;
+            margin-left: 30px;
+        }
+
+            .timeline-item-content h4 {
+                margin-top: 0;
+            }
+
+            .timeline-item-content .btn-group {
+                margin-top: 10px;
+            }
+
+            .timeline-item-content p {
+                margin-bottom: 5px;
+            }
+    </style>
+</head>
+<body>
+
+    <h1>Index</h1>
+
+    <p>
+        <a class="btn btn-primary" asp-action="Create">Create New</a>
+    </p>
+
+    <form asp-action="Index" method="get">
+        <div class="form-group">
+            <input type="text" name="searchString" class="form-control" placeholder="Search by Order ID or Customer ID" value="@ViewData["CurrentFilter"]" />
+        </div>
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+
+    <ul class="timeline">
+        @foreach (var item in Model)
+        {
+            <li class="timeline-item">
+                <div class="timeline-item-content">
+                    <h4>Commande #@item.OrderId - @item.CustomerId</h4>
+                    <p><strong>Date de Commande:</strong> @item.OrderDate</p>
+                    <p><strong>Date Requise:</strong> @item.RequiredDate</p>
+                    <p><strong>Date d'Expédition:</strong> @item.ShippedDate?.ToShortDateString()</p>
+                    <p><strong>Nom de l'Expéditeur:</strong> @item.ShipName</p>
+                    <p><strong>Adresse de Livraison:</strong> @item.ShipAddress, @item.ShipCity, @item.ShipCountry</p>
+                    <div class="btn-group">
+                        <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@item.OrderId">Modifier</a>
+                        <a class="btn btn-info" asp-action="Details" asp-route-id="@item.OrderId">Details</a>
+                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.OrderId">Supprimer</a>
+                    </div>
+                </div>
+            </li>
+        }
+    </ul>
+
+</body>
+</html>
